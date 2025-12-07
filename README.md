@@ -43,6 +43,10 @@
 
 ---
 
+
+
+
+
 ## 🚨 Problem & Solution
 
 ### The Problem
@@ -98,6 +102,88 @@ DeFi users face three critical challenges:
 **Result:** Users earn maximum yield 24/7 without manual intervention. Set it and forget it.
 
 ---
+
+
+## ✅ Verified Contracts (Sepolia Testnet)
+
+**All 9 contracts are fully verified and auditable on Etherscan:**
+
+### Core System
+- **Diamond (Main Proxy)**: [`0x86D15...`](https://sepolia.etherscan.io/address/0x86D1585985d767A71d69822e5E8D355ce99Df15F#code) ✅
+- DiamondCutFacet: [`0xCE3b7...`](https://sepolia.etherscan.io/address/0xCE3b7DF4D9d5C34EB75ce31A8e5a6BDB216a1596#code) ✅
+- DiamondLoupeFacet: [`0xb2fF0...`](https://sepolia.etherscan.io/address/0xb2fF0D1822BC925e435730201414ddD355C35cF1#code) ✅
+- OwnershipFacet: [`0xe9AB9...`](https://sepolia.etherscan.io/address/0xe9AB9DDbF9DF92889438A5961df87bcA53996557#code) ✅
+
+### Application Logic
+- **YieldAggregatorFacet**: [`0xAB868...`](https://sepolia.etherscan.io/address/0xAB8684A63679B631c36936c00B996967Cbe0A8c3#code) ✅
+- GelatoAutomationFacet: [`0xc1048...`](https://sepolia.etherscan.io/address/0xc1048cd3c6E78fc6ef955825910109C5D85d10ba#code) ✅
+- AaveV3Facet: [`0x2B2e8...`](https://sepolia.etherscan.io/address/0x2B2e84E1347Fc0C8c89d1Fca97649991Cefd8CE5#code) ✅
+
+### Strategies
+- AaveStrategy: [`0xabaB...`](https://sepolia.etherscan.io/address/0xabaBe4132450C352C1770DC8c9D604EfF60B31D4#code) ✅ (0% APY)
+- CompoundStrategy: [`0x5984...`](https://sepolia.etherscan.io/address/0x5984F9F953EeB0c173de0522a0CA4bCe43c2A0F4#code) ✅ (6% APY)
+
+### 🎮 Try the Live Demo
+
+**Option 1: Etherscan UI (No Wallet Required)**
+1. Visit the [Diamond Contract](https://sepolia.etherscan.io/address/0x86D1585985d767A71d69822e5E8D355ce99Df15F#readContract)
+2. Click **"Read Contract"** tab
+3. Try `getBestStrategy(0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238)`
+4. See it return CompoundStrategy (highest 6% APY)
+
+**Option 2: Command Line**
+```bash
+export DIAMOND=0x86D1585985d767A71d69822e5E8D355ce99Df15F
+export USDC=0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238
+
+# Check best strategy
+cast call $DIAMOND "getBestStrategy(address)" $USDC \
+  --rpc-url https://sepolia.infura.io/v3/YOUR_KEY
+
+# Check current APY
+cast call $DIAMOND "getCurrentAPY(address)" $USDC \
+  --rpc-url https://sepolia.infura.io/v3/YOUR_KEY
+```
+
+### 📊 Configuration
+- **Rebalance Threshold**: 0.5% APY difference
+- **Cooldown Period**: 1 hour
+- **Automation**: Enabled via Gelato Network
+- **Active Strategies**: 2 (Aave, Compound)
+- **Network**: Sepolia Testnet
+```
+
+---
+
+## 🏆 **For Your Hackathon Presentation**
+
+### **Slide 1: Problem**
+```
+❌ Users manually check yields across protocols
+❌ Gas fees for each rebalance ($10-30)
+❌ Miss opportunities 24/7
+```
+
+### **Slide 2: Solution**
+```
+✅ Automated yield optimization
+✅ One-click deposit, auto-rebalance
+✅ 100% transparent & verified code
+```
+
+### **Slide 3: Live Demo**
+```
+🔗 All contracts verified on Sepolia Etherscan
+🎮 Try it: [Etherscan Link]
+📊 Currently selecting: Compound (6% APY)
+```
+
+### **Slide 4: Technical Highlights**
+```
+🔷 Diamond Proxy (EIP-2535) - Unlimited upgradeability
+⚙️ Gelato Network - Fully automated execution
+🔒 Security - Reentrancy guards, access control
+✅ Verified - 100% transparent source code
 
 ## Architecture
 
